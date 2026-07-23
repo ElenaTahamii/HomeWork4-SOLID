@@ -93,22 +93,16 @@ class Program
         products.Add(shoes);
         products.Add(shirt);
         products.Add(pants);
+
+
+        IEmailService emailService = new EmailService();
+        PurchaseService purchaseService = new PurchaseService(emailService);
+
         foreach (Product product in products)
         {
             Console.WriteLine($"Current Product: {product.Name}");
 
-            product.ApplyDiscount();
-
-            product.GetProductDetails();
-
-            Invoice invoice = new Invoice();
-            invoice.ProductName = product.Name;
-            invoice.FinalPrice = product.FinalPrice;
-            invoice.PurchaseDate = DateTime.Now;
-            invoice.PrintInvoice();
-
-            IEmailService email = new EmailService();
-            email.SendEmail();
+            purchaseService.Purchase(product);
         }
 
         Console.ReadKey();
